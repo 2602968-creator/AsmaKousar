@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asma Kousar | Computer Science Student &amp; Aspiring Software Developer</title>
+  <meta name="author" content="Asma Kousar">
+  <meta name="description" content="Asma Kousar is a first-semester BS Computer Science student at Air University, Islamabad, learning programming and building her first projects.">
+  <meta property="og:title" content="Asma Kousar | Computer Science Student &amp; Aspiring Software Developer">
+  <meta property="og:description" content="Asma Kousar is a first-semester BS Computer Science student at Air University, Islamabad, learning programming and building her first projects.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#070A14">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%234F9CFF'/%3E%3Cstop offset='1' stop-color='%23A78BFA'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230E1322'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='800' font-size='24' fill='url(%23g)'%3EAK%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <script>
+    // Apply saved light/dark choice before the page draws (prevents a flash)
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try { if (localStorage.getItem("theme") === "light") d.classList.remove("dark"); } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    /* =========================================================
+       COLOURS AND FONTS (dark is default, light is optional)
+       ========================================================= */
+    :root {
+      --background: #F6F7FB;
+      --surface: #ECEFF7;
+      --foreground: #0E1424;
+      --card: #FFFFFF;
+      --muted: #5A6480;
+      --border: rgba(14, 20, 36, 0.1);
+      --secondary: #E6EAF4;
+      --primary: #2F6BFF;
+      --primary-fg: #FFFFFF;
+      --violet: #7C4DFF;
+      --success: #12A170;
+      --danger: #D8344F;
+      --shadow: 0 18px 50px -20px rgba(20, 30, 70, 0.25);
+      --glow: 0 10px 40px -8px rgba(47, 107, 255, 0.45);
+      --grid-line: rgba(14, 20, 36, 0.06);
+
+      --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+      --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", Consolas, monospace;
+      --wrap: 1152px;
+    }
+    .dark {
+      --background: #070A14;
+      --surface: #0B1020;
+      --foreground: #F3F5FA;
+      --card: #0E1322;
+      --muted: #9AA3B8;
+      --border: rgba(255, 255, 255, 0.09);
+      --secondary: #161D33;
+      --primary: #4F9CFF;
+      --primary-fg: #050814;
+      --violet: #A78BFA;
+      --success: #4ADE9B;
+      --danger: #FF7A8F;
+      --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+      --glow: 0 10px 40px -8px rgba(79, 156, 255, 0.55);
+      --grid-line: rgba(255, 255, 255, 0.045);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background-color .4s ease, color .4s ease;
+    }
+    h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; margin: 0; }
+    p { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; }
+    svg { flex-shrink: 0; }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 10px; }
+
+    .sr-only {
+      position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .skip-link {
+      position: fixed; top: -60px; left: 12px; z-index: 100;
+      padding: 10px 18px; border-radius: 999px; background: var(--primary); color: var(--primary-fg);
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { top: 12px; }
+
+    .wrap { width: min(100% - 40px, var(--wrap)); margin-inline: auto; }
+    .section { position: relative; padding: 120px 0; scroll-margin-top: 64px; }
+    .section.alt { background: color-mix(in srgb, var(--surface) 60%, transparent); }
+
+    .text-gradient {
+      background: linear-gradient(100deg, var(--primary), var(--violet));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bg-grid {
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    }
+    .card {
+      background: color-mix(in srgb, var(--card) 72%, transparent);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: border-color .3s ease, transform .3s ease;
+    }
+    .card:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .glass {
+      background: color-mix(in srgb, var(--card) 55%, transparent);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Section headings */
+    .section-head { max-width: 680px; margin: 0 auto 64px; text-align: center; }
+    .kicker { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+    .section-head h2 { margin-top: 14px; font-size: clamp(30px, 4.4vw, 48px); line-height: 1.12; font-weight: 700; text-wrap: balance; }
+    .section-head p { margin-top: 18px; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+
+    /* Buttons */
+    .btn {
+      position: relative; overflow: hidden;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 999px; border: 1px solid transparent;
+      font: 600 15px/1 var(--font-body); text-decoration: none; cursor: pointer;
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease, color .3s ease, background-color .3s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(110deg, var(--primary), var(--violet)); color: var(--primary-fg); box-shadow: var(--glow); }
+    .btn-primary::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+      transform: translateX(-120%); transition: transform .8s ease;
+    }
+    .btn-primary:hover::after { transform: translateX(120%); }
+    .btn-outline { background: color-mix(in srgb, var(--card) 40%, transparent); border-color: var(--border); color: var(--foreground); backdrop-filter: blur(6px); }
+    .btn-outline:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent); color: var(--primary); }
+    .btn .icon { width: 16px; height: 16px; transition: transform .3s ease; }
+    .btn:hover .icon.move { transform: translateX(3px); }
+
+    /* Pulse dot */
+    .pulse-dot { position: relative; display: inline-flex; width: 8px; height: 8px; }
+    .pulse-dot::before, .pulse-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--primary); }
+    .pulse-dot::before { animation: ping 2s cubic-bezier(0, 0, .2, 1) infinite; }
+    @keyframes ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+    /* =========================================================
+       HEADER
+       ========================================================= */
+    .site-header {
+      position: fixed; inset: 0 0 auto 0; z-index: 50;
+      border-bottom: 1px solid transparent;
+      transition: background-color .4s ease, border-color .4s ease, backdrop-filter .4s ease;
+    }
+    .site-header.scrolled {
+      background: color-mix(in srgb, var(--background) 78%, transparent);
+      border-color: var(--border);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px;
+      border: 1px solid color-mix(in srgb, var(--primary) 50%, transparent); background: var(--card);
+      font: 700 14px var(--font-display);
+    }
+    .brand-name { font: 600 15px var(--font-display); }
+    .nav-list { display: flex; align-items: center; gap: 2px; }
+    .nav-list a {
+      position: relative; display: block; padding: 8px 14px; border-radius: 999px;
+      font-size: 14px; color: var(--muted); text-decoration: none; transition: color .3s ease;
+    }
+    .nav-list a:hover, .nav-list a[aria-current="true"] { color: var(--foreground); }
+    .nav-list a::after {
+      content: ""; position: absolute; left: 14px; right: 14px; bottom: -1px; height: 1px;
+      background: linear-gradient(90deg, var(--primary), var(--violet));
+      transform: scaleX(0); transform-origin: left; transition: transform .3s ease;
+    }
+    .nav-list a[aria-current="true"]::after { transform: scaleX(1); }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .round-btn {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 60%, transparent);
+      color: var(--foreground); cursor: pointer; transition: border-color .3s, color .3s;
+    }
+    .round-btn:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent); color: var(--primary); }
+    .round-btn .icon { width: 16px; height: 16px; }
+    .theme-toggle .sun { display: none; }
+    .dark .theme-toggle .sun { display: block; }
+    .dark .theme-toggle .moon { display: none; }
+    .menu-toggle { display: none; }
+    .mobile-menu { display: none; border-top: 1px solid var(--border); padding: 8px 0 24px; background: color-mix(in srgb, var(--background) 95%, transparent); }
+    .mobile-menu a { display: block; padding: 12px 16px; border-radius: 16px; color: var(--muted); text-decoration: none; }
+    .mobile-menu a[aria-current="true"] { background: var(--secondary); color: var(--foreground); }
+
+    /* =========================================================
+       HERO (modern version)
+       ========================================================= */
+    .hero {
+      position: relative; isolation: isolate; overflow: hidden;
+      min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 0 0;
+    }
+    .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .layer { position: absolute; inset: 0; will-change: transform; }
+    .blob { position: absolute; border-radius: 50%; animation: aurora 18s ease-in-out infinite alternate; }
+    .blob.one { width: 38rem; height: 38rem; top: -12rem; left: -10rem; background: color-mix(in srgb, var(--primary) 30%, transparent); filter: blur(130px); }
+    .blob.two { width: 36rem; height: 36rem; top: 20%; right: -12rem; background: color-mix(in srgb, var(--violet) 28%, transparent); filter: blur(130px); animation-delay: -6s; }
+    .blob.three { width: 24rem; height: 24rem; bottom: -8rem; left: 35%; background: color-mix(in srgb, #22D3EE 16%, transparent); filter: blur(120px); animation-delay: -11s; }
+    @keyframes aurora { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(40px, 30px) scale(1.12); } }
+    .floor {
+      position: absolute; left: -25%; right: -25%; bottom: -10%; height: 55%;
+      background-image:
+        linear-gradient(color-mix(in srgb, var(--primary) 22%, transparent) 1px, transparent 1px),
+        linear-gradient(90deg, color-mix(in srgb, var(--primary) 22%, transparent) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(520px) rotateX(64deg);
+      transform-origin: bottom center;
+      mask-image: linear-gradient(to top, #000 10%, transparent 80%);
+      -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 80%);
+      animation: floor-move 6s linear infinite;
+      opacity: .55;
+    }
+    @keyframes floor-move { to { background-position: 0 64px, 0 0; } }
+    .noise {
+      opacity: .07; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    #particles { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .spotlight { background: radial-gradient(560px circle at var(--mx, 50%) var(--my, 40%), color-mix(in srgb, var(--primary) 16%, transparent), transparent 65%); }
+    .hero-fade { position: absolute; inset: auto 0 0 0; height: 180px; background: linear-gradient(transparent, var(--background)); }
+    .shape { position: absolute; animation: float 7s ease-in-out infinite; }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-16px) rotate(var(--r, 0deg)); } }
+
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 55%, transparent);
+      backdrop-filter: blur(8px); font-size: 13px; font-weight: 500; color: var(--muted);
+    }
+    .eyebrow .tag {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: linear-gradient(110deg, var(--primary), var(--violet)); color: var(--primary-fg);
+      font-size: 11px; font-weight: 700; letter-spacing: .04em;
+    }
+    .eyebrow .pulse-dot { width: 6px; height: 6px; }
+    .eyebrow .pulse-dot::before, .eyebrow .pulse-dot::after { background: var(--primary-fg); }
+
+    .hero-hello { margin-top: 28px; font: 600 clamp(20px, 2.2vw, 26px) var(--font-display); color: var(--muted); }
+    .hero-hello .wave { display: inline-block; transform-origin: 70% 70%; animation: wave 2.4s ease-in-out 1.4s 2; }
+    @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-8deg); } }
+    .hero h1 {
+      margin-top: 6px; font-size: clamp(52px, 8.4vw, 112px); line-height: .95; font-weight: 800; letter-spacing: -0.045em;
+    }
+    .hero h1 .word { display: inline-block; white-space: nowrap; }
+    .hero h1 .ch { display: inline-block; }
+    .js .hero h1 .ch { opacity: 0; transform: translateY(60%) rotate(6deg); filter: blur(8px); animation: ch-in .9s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: calc(300ms + var(--i) * 45ms); }
+    @keyframes ch-in { to { opacity: 1; transform: none; filter: blur(0); } }
+    .name-grad {
+      background: linear-gradient(100deg, var(--primary) 0%, var(--violet) 35%, #22D3EE 55%, var(--primary) 75%, var(--violet) 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: sheen 8s linear infinite;
+    }
+    .name-grad .ch { background: inherit; background-size: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; }
+    @keyframes sheen { to { background-position: -250% 0; } }
+
+    .roles {
+      margin-top: 22px; display: flex; align-items: center; gap: 12px;
+      font: 600 clamp(20px, 2.3vw, 28px)/1.3 var(--font-display); min-height: 1.4em;
+    }
+    .roles .prompt { font: 500 .8em var(--font-mono); color: var(--primary); }
+    .caret { display: inline-block; width: 3px; height: .95em; margin-left: 3px; vertical-align: -0.12em; border-radius: 3px; background: var(--primary); animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .hero-text { margin-top: 18px; max-width: 34rem; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+    .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .magnetic { transition: transform .25s cubic-bezier(.2, .8, .2, 1); }
+
+    .stats { margin: 40px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 34rem; }
+    .stat {
+      position: relative; overflow: hidden; padding: 14px 14px 12px; border-radius: 18px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 45%, transparent); backdrop-filter: blur(8px);
+      display: flex; flex-direction: column-reverse; transition: border-color .3s, transform .3s;
+    }
+    .stat:hover { border-color: color-mix(in srgb, var(--primary) 45%, transparent); transform: translateY(-3px); }
+    .stat::before { content: ""; position: absolute; left: 14px; right: 14px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--primary), transparent); opacity: .7; }
+    .stat dt { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat dd { margin: 0; font: 700 24px/1.2 var(--font-display); letter-spacing: -0.02em; }
+
+    /* Right side: editor card */
+    .stage { position: relative; width: 100%; max-width: 460px; margin: 0 auto; padding: 28px 8px; perspective: 1200px; }
+    .stage-glow { position: absolute; inset: 0 -30px; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 30%, transparent), transparent); filter: blur(30px); }
+    .orbit { position: absolute; inset: -6% -10%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--foreground) 14%, transparent); animation: spin 50s linear infinite; }
+    .orbit.inner { inset: 8% -2%; border-style: solid; border-color: color-mix(in srgb, var(--primary) 14%, transparent); animation-duration: 30s; animation-direction: reverse; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .editor-tilt { position: relative; transition: transform .35s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; }
+    .beam { position: relative; overflow: hidden; padding: 1px; border-radius: 26px; background: var(--border); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .6), var(--glow); }
+    .beam::before {
+      content: ""; position: absolute; inset: -60%;
+      background: conic-gradient(from 0deg, transparent 0 68%, var(--primary) 80%, var(--violet) 90%, transparent 100%);
+      animation: spin 6s linear infinite;
+    }
+    .editor { position: relative; border-radius: 25px; overflow: hidden; background: color-mix(in srgb, var(--card) 96%, transparent); backdrop-filter: blur(18px); }
+    .editor-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--secondary) 50%, transparent); }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #FF6B7A; } .dots i:nth-child(2) { background: #FFC857; } .dots i:nth-child(3) { background: #4ADE9B; }
+    .tabs { display: flex; gap: 4px; }
+    .tabs button {
+      padding: 5px 10px; border-radius: 8px; border: 0; background: transparent; color: var(--muted);
+      font: 12px var(--font-mono); cursor: pointer; transition: background-color .2s, color .2s;
+    }
+    .tabs button[aria-selected="true"] { background: var(--card); color: var(--foreground); box-shadow: inset 0 -2px 0 var(--primary); }
+    .editor-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px 6px; }
+    .avatar { position: relative; width: 56px; height: 56px; flex-shrink: 0; padding: 1.5px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--violet)); box-shadow: var(--glow); }
+    .avatar > span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 14.5px; background: var(--card); font: 800 21px var(--font-display); letter-spacing: -0.05em; }
+    .avatar .online { position: absolute; right: -3px; bottom: -3px; width: 14px; height: 14px; border-radius: 50%; background: var(--success); border: 3px solid var(--card); }
+    .editor-head .name { font: 700 17px var(--font-display); }
+    .meta-line { display: flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 12px; color: var(--muted); }
+    .meta-line .icon { width: 14px; height: 14px; }
+    .code {
+      margin: 0; padding: 12px 20px 18px; min-height: 196px; display: grid; grid-template-columns: auto 1fr; column-gap: 14px;
+      font: 12.5px/1.9 var(--font-mono); overflow: hidden;
+    }
+    .code .ln { white-space: pre; color: color-mix(in srgb, var(--muted) 55%, transparent); text-align: right; user-select: none; }
+    .code .src { white-space: pre; overflow: hidden; }
+    .tok-k { color: #C792EA; } .tok-p { color: var(--primary); } .tok-s { color: #4ADE9B; } .tok-c { color: var(--muted); font-style: italic; }
+    .light-code .tok-s { color: #0E9F6E; }
+    .code .cursor-char { display: inline-block; width: 7px; height: 1.1em; vertical-align: -0.2em; background: var(--primary); animation: blink 1s steps(1) infinite; }
+    .status-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); background: color-mix(in srgb, var(--secondary) 40%, transparent); }
+    .status-bar .live { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground); font-weight: 500; }
+    .status-bar .live .pulse-dot { width: 8px; height: 8px; }
+    .status-bar .lang { font-family: var(--font-mono); }
+
+    .chip {
+      position: absolute; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 14px;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow); animation: float 6s ease-in-out infinite;
+    }
+    .chip .ci { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: color-mix(in srgb, var(--primary) 16%, transparent); color: var(--primary); }
+    .chip .icon { width: 15px; height: 15px; }
+    .chip.c1 { top: 4px; left: -34px; }
+    .chip.c2 { top: 44%; right: -44px; animation-delay: -1.6s; }
+    .chip.c2 .ci { background: color-mix(in srgb, var(--violet) 18%, transparent); color: var(--violet); }
+    .chip.c3 { bottom: -18px; right: 24px; animation-delay: -3s; }
+    .chip.c3 .ci { background: color-mix(in srgb, var(--success) 16%, transparent); color: var(--success); }
+
+
+    /* Profile photo in a circular mask */
+    .stage { padding-top: 132px; }
+    .portrait {
+      position: absolute; z-index: 3; top: -24px; right: -48px; width: 200px; height: 200px; border-radius: 50%;
+      animation: float 7s ease-in-out infinite;
+    }
+    .portrait-ring {
+      position: absolute; inset: -7px; border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--primary), var(--violet), #22D3EE, var(--primary));
+      animation: spin 8s linear infinite;
+      filter: drop-shadow(0 0 18px color-mix(in srgb, var(--primary) 60%, transparent));
+    }
+    .portrait-inner {
+      position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+      border: 4px solid var(--background); background: var(--card);
+      display: grid; place-items: center;
+    }
+    .portrait-inner img, .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%; }
+    .portrait-inner .fallback { font: 800 52px var(--font-display); letter-spacing: -0.05em; display: none; }
+    .portrait.no-photo img, .avatar.no-photo img { display: none; }
+    .portrait.no-photo .fallback { display: block; }
+    .portrait .badge-hi {
+      position: absolute; left: -10px; bottom: 8px; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: color-mix(in srgb, var(--card) 85%, transparent); border: 1px solid var(--border); backdrop-filter: blur(8px);
+      box-shadow: var(--shadow); white-space: nowrap;
+    }
+    .avatar { border-radius: 50%; }
+    .avatar > span { border-radius: 50%; overflow: hidden; }
+    .avatar .online { right: 0; bottom: 0; }
+    .avatar.has-photo > span .text-gradient { display: none; }
+    .avatar.no-photo > span .text-gradient { display: inline; }
+    @media (max-width: 640px) {
+      .stage { padding-top: 104px; }
+      .portrait { width: 128px; height: 128px; right: auto; left: 50%; margin-left: -64px; }
+      .portrait .badge-hi { left: 50%; transform: translateX(-50%); bottom: -14px; }
+      .portrait .badge-hi { font-size: 11px; }
+    }
+
+
+    /* Big hero photo */
+    .hero-photo { position: relative; width: min(100%, 460px); aspect-ratio: 1; margin: 0 auto; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+    .hp-glow { position: absolute; inset: -12%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--primary) 40%, transparent), color-mix(in srgb, var(--violet) 18%, transparent) 60%, transparent); filter: blur(30px); animation: pulse-glow 5s ease-in-out infinite; }
+    @keyframes pulse-glow { 50% { opacity: .65; transform: scale(1.05); } }
+    .hp-orbit { position: absolute; inset: -9%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--foreground) 16%, transparent); animation: spin 50s linear infinite; }
+    .hp-orbit.inner { inset: -4%; border-style: solid; border-color: color-mix(in srgb, var(--primary) 18%, transparent); animation-duration: 30s; animation-direction: reverse; }
+    .hp-ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, var(--primary), var(--violet), #22D3EE, var(--primary)); animation: spin 8s linear infinite; box-shadow: 0 0 60px color-mix(in srgb, var(--primary) 45%, transparent); }
+    .hp-circle { position: absolute; inset: 7px; border-radius: 50%; overflow: hidden; border: 5px solid var(--background); background: var(--card); }
+    .hp-circle img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.04); transition: transform .8s ease; }
+    .hero-photo:hover .hp-circle img { transform: scale(1.1); }
+    .hero-photo .chip { z-index: 2; }
+    .hero-photo .chip.c1 { top: 6%; left: -8%; right: auto; bottom: auto; }
+    .hero-photo .chip.c2 { top: 46%; right: -12%; left: auto; bottom: auto; }
+    .hero-photo .chip.c3 { bottom: 10%; left: -10%; right: auto; top: auto; }
+    .hp-badge { position: absolute; z-index: 2; left: 50%; bottom: -6%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: var(--shadow); }
+    .hp-badge .pulse-dot { width: 8px; height: 8px; }
+    .hp-badge .pulse-dot::before, .hp-badge .pulse-dot::after { background: var(--success); }
+    @media (max-width: 1024px) {
+      .hero-grid > div:last-child { order: -1; }
+      .hero-photo { width: min(78vw, 360px); margin-bottom: 0; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding-top: 96px; }
+      .hero-photo { width: min(72vw, 290px); }
+      .hero-photo .chip { font-size: 12px; padding: 7px 10px; }
+      .hero-photo .chip .ci { width: 22px; height: 22px; }
+      .hero-photo .chip.c1 { left: -6%; } .hero-photo .chip.c2 { right: -8%; } .hero-photo .chip.c3 { left: -6%; }
+      .hp-badge { font-size: 12px; padding: 8px 14px; }
+    }
+
+
+    /* First screen: picture and text side by side */
+    .hero { overflow: hidden; display: block; padding-top: 0; }
+    .hero-grid { align-items: center; min-height: 100vh; min-height: 100svh; }
+    .hero-block { display: flex; flex-direction: column; justify-content: center; padding: 110px 0 60px; }
+    .hero-block .eyebrow { align-self: flex-start; }
+    .hero-right { position: relative; display: grid; place-items: center; padding: 110px 0 60px; }
+    .photo-pin { width: 100%; }
+    .marquee { margin-top: 0; }
+    @media (max-width: 1024px) {
+      .hero-grid { min-height: 0; }
+      .hero-right { padding: 104px 0 8px; }
+      .hero-block { padding: 24px 0 56px; }
+    }
+
+    /* Picture on the left, text on the right (laptop and desktop) */
+    @media (min-width: 1025px) {
+      .hero-grid { grid-template-columns: .95fr 1.05fr; gap: 72px; }
+      .hero-right { order: -1; }
+      .hero-photo .chip.c1 { left: auto; right: -6%; }
+      .hero-photo .chip.c2 { right: auto; left: -12%; }
+      .hero-photo .chip.c3 { left: auto; right: -8%; }
+    }
+
+
+    /* Side by side on EVERY screen: picture left, text right */
+    @media (max-width: 1024px) {
+      .wrap.hero-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 4vw; align-items: center; min-height: 100vh; min-height: 100svh; }
+      .hero-right { order: -1; padding: 90px 0 30px; }
+      .hero-right .hero-photo { width: 100%; margin: 0; }
+      .hero-photo .chip, .hp-orbit { display: none; }
+      .hp-badge { font-size: clamp(10px, 1.8vw, 13px); padding: 7px 12px; }
+      .hero-block { padding: 90px 0 30px; }
+      .hero h1 { font-size: clamp(30px, 8.4vw, 84px); }
+      .hero-hello { margin-top: 14px; font-size: clamp(14px, 2.6vw, 22px); }
+      .roles { margin-top: 12px; font-size: clamp(13px, 2.8vw, 24px); gap: 6px; }
+      .hero-text { margin-top: 10px; font-size: clamp(12px, 2.1vw, 17px); }
+      .hero-actions { margin-top: 18px; gap: 8px; }
+      .hero-actions .btn { padding: 10px 16px; font-size: clamp(12px, 2.2vw, 15px); }
+      .stats { margin-top: 18px; gap: 6px; }
+      .stat { padding: 8px 10px; border-radius: 12px; }
+      .stat dd { font-size: clamp(15px, 3.4vw, 22px); }
+      .stat dt { font-size: clamp(9px, 1.8vw, 12px); }
+      .eyebrow { font-size: clamp(10px, 2vw, 13px); padding: 4px 10px 4px 4px; gap: 6px; }
+      .eyebrow .tag { font-size: 9px; padding: 3px 7px; }
+    }
+    @media (max-width: 640px) {
+      .wrap.hero-grid { width: min(100% - 24px, var(--wrap)); gap: 12px; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+      .hero-photo .chip, .hp-badge, .hp-orbit { display: none; }
+      .hp-circle { inset: 4px; border-width: 3px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .hero-text { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+      .roles .prompt { display: none; }
+      .hero-actions { flex-direction: column; align-items: flex-start; }
+    }
+
+
+    /* Picture is completely static */
+    .hero-photo, .hero-photo .hp-circle, .hero-photo .hp-circle img { transform: none !important; transition: none !important; }
+    .hero-photo:hover .hp-circle img { transform: none !important; }
+    .js .fade-in { opacity: 0; animation: fade-only .9s ease .5s forwards; }
+    @keyframes fade-only { to { opacity: 1; } }
+
+    /* Tech marquee */
+    .marquee {
+      position: relative; margin-top: 72px; padding: 18px 0; border-block: 1px solid var(--border);
+      background: color-mix(in srgb, var(--card) 30%, transparent); backdrop-filter: blur(6px); overflow: hidden;
+      mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    }
+    .marquee-track { display: flex; width: max-content; gap: 40px; animation: marquee 32s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span { display: inline-flex; align-items: center; gap: 40px; font: 600 15px var(--font-display); color: var(--muted); white-space: nowrap; }
+    .marquee-track span::after { content: ""; width: 8px; height: 8px; transform: rotate(45deg); border-radius: 2px; background: linear-gradient(135deg, var(--primary), var(--violet)); }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    .scroll-cue {
+      position: absolute; bottom: 92px; left: 24px;
+      display: inline-flex; flex-direction: column; align-items: center; gap: 10px;
+      font-size: 11px; letter-spacing: .2em; color: var(--muted); text-decoration: none; writing-mode: vertical-rl;
+    }
+    .scroll-cue:hover { color: var(--foreground); }
+    .scroll-cue .mouse { writing-mode: horizontal-tb; width: 22px; height: 34px; border: 1.5px solid currentColor; border-radius: 12px; position: relative; }
+    .scroll-cue .mouse::after { content: ""; position: absolute; left: 50%; top: 6px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--primary); animation: wheel 1.8s ease-in-out infinite; }
+    @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+
+    /* Hero entrance */
+    .js .rise { opacity: 0; transform: translateY(24px); animation: rise .9s cubic-bezier(.2, .8, .2, 1) forwards; animation-delay: var(--d, 0ms); }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+/* =========================================================
+       ABOUT
+       ========================================================= */
+    .about-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 80px; }
+    .about-text { display: grid; gap: 20px; color: var(--muted); font-size: 18px; text-wrap: pretty; }
+    .about-text .lead { color: var(--foreground); }
+    .about-cards { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .mini-card { height: 100%; padding: 20px; border-radius: 18px; border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 50%, transparent); transition: border-color .3s; }
+    .mini-card:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .mini-card h3 { font-size: 15px; font-weight: 600; }
+    .mini-card p { margin-top: 6px; font-size: 14px; color: var(--muted); }
+
+    .journey-title { font: 600 12px var(--font-display); letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+    .journey { position: relative; margin-top: 32px; }
+    .journey-line { position: absolute; top: 8px; bottom: 8px; left: 19px; width: 1px; background: linear-gradient(var(--primary), var(--violet), transparent); transform-origin: top; }
+    .js .journey-line { transform: scaleY(0); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+    .js .journey.in .journey-line { transform: scaleY(1); }
+    .journey ol { display: grid; gap: 32px; }
+    .step { position: relative; display: flex; gap: 20px; }
+    .step-dot {
+      position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 50%; border: 1px solid color-mix(in srgb, var(--primary) 50%, transparent); background: var(--background); color: var(--primary);
+    }
+    .step-dot .icon { width: 16px; height: 16px; }
+    .step.now .step-dot { background: var(--primary); color: var(--primary-fg); border-color: transparent; box-shadow: var(--glow); }
+    .step.goal .step-dot { border-style: dashed; border-color: color-mix(in srgb, var(--violet) 70%, transparent); color: var(--violet); }
+    .step-label { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--primary); }
+    .step.goal .step-label { color: var(--violet); }
+    .step h3 { margin-top: 6px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+
+    /* =========================================================
+       EDUCATION
+       ========================================================= */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .edu-card { position: relative; overflow: hidden; height: 100%; padding: 36px; display: flex; flex-direction: column; gap: 28px; }
+    .edu-card.featured { grid-column: span 2; border-color: color-mix(in srgb, var(--primary) 30%, transparent); }
+    .edu-card .halo { position: absolute; top: -96px; right: -64px; width: 288px; height: 288px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 15%, transparent); filter: blur(60px); pointer-events: none; }
+    .edu-row { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .edu-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 16px; background: var(--secondary); color: var(--primary); }
+    .edu-icon .icon { width: 20px; height: 20px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--primary) 40%, transparent); background: color-mix(in srgb, var(--primary) 10%, transparent);
+      color: var(--primary); font-size: 12px; font-weight: 600;
+    }
+    .badge.done { border-color: color-mix(in srgb, var(--success) 40%, transparent); background: color-mix(in srgb, var(--success) 10%, transparent); color: var(--success); }
+    .edu-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .edu-card h3 { margin-top: 20px; font-size: 26px; font-weight: 700; }
+    .edu-card.featured h3 { font-size: clamp(28px, 3.4vw, 36px); }
+    .edu-card .degree { margin-top: 8px; color: color-mix(in srgb, var(--foreground) 90%, transparent); }
+    .edu-meta { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+    .edu-meta li { display: inline-flex; align-items: center; gap: 6px; }
+    .edu-meta .icon { width: 14px; height: 14px; }
+    .ring { position: relative; width: 112px; height: 112px; flex-shrink: 0; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring .track { stroke: var(--border); }
+    .ring .bar { stroke-dasharray: 263.9; stroke-dashoffset: 263.9; transition: stroke-dashoffset 1.6s cubic-bezier(.2, .8, .2, 1); }
+    .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font: 700 24px var(--font-display); }
+    .ring-label small { font-size: 15px; color: var(--muted); }
+
+    /* =========================================================
+       SKILLS
+       ========================================================= */
+    .skills-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+    .skill-card { height: 100%; padding: 24px; }
+    .skill-card:hover { transform: translateY(-6px); }
+    .skill-badge {
+      display: grid; place-items: center; width: 56px; height: 48px; border-radius: 16px;
+      background: var(--secondary); color: var(--primary); font: 600 14px var(--font-mono);
+      transition: background-color .3s, color .3s;
+    }
+    .skill-card:hover .skill-badge { background: var(--primary); color: var(--primary-fg); }
+    .skill-card h3 { margin-top: 24px; font-size: 16px; font-weight: 600; line-height: 1.35; }
+    .progress { margin-top: 20px; height: 4px; border-radius: 999px; overflow: hidden; background: var(--secondary); }
+    .progress span { display: block; width: 40%; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--violet)); animation: shimmer 2.6s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+    @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    .skill-card .status { margin-top: 12px; font-size: 12px; font-weight: 500; color: var(--muted); }
+    .interests-title { margin-top: 96px; text-align: center; font-size: clamp(24px, 3vw, 30px); font-weight: 700; }
+    .interests-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .interest {
+      height: 100%; display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 18px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 50%, transparent);
+      transition: transform .3s, border-color .3s;
+    }
+    .interest:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--violet) 50%, transparent); }
+    .interest .ic { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; border: 1px solid var(--border); color: var(--violet); transition: transform .3s; }
+    .interest:hover .ic { transform: scale(1.1) rotate(6deg); }
+    .interest .ic .icon { width: 20px; height: 20px; }
+    .interest p { font: 600 16px/1.35 var(--font-display); }
+
+    /* =========================================================
+       PROJECTS
+       ========================================================= */
+    .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; perspective: 1200px; }
+    .tilt { height: 100%; transition: transform .3s ease-out; will-change: transform; transform-style: preserve-3d; }
+    .project { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+    .project-visual {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; padding: 32px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 15%, transparent), transparent 50%, color-mix(in srgb, var(--violet) 20%, transparent));
+    }
+    .project-visual .orb { position: absolute; right: -40px; bottom: -64px; width: 224px; height: 224px; border-radius: 50%; background: color-mix(in srgb, var(--violet) 20%, transparent); filter: blur(50px); transition: transform .7s; }
+    .project:hover .orb { transform: scale(1.25); }
+    .window { position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 16px; border: 1px solid var(--border); background: color-mix(in srgb, var(--background) 80%, transparent); box-shadow: var(--shadow); transition: transform .5s ease-out; }
+    .project:hover .window { transform: translateY(-6px) scale(1.02); }
+    .window-bar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .dots { display: flex; gap: 6px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .dots i:nth-child(1) { background: #FF6B7A; } .dots i:nth-child(2) { background: #FFC857; } .dots i:nth-child(3) { background: #4ADE9B; }
+    .file-tab { padding: 4px 10px; border-radius: 6px; background: var(--secondary); font: 11px var(--font-mono); color: var(--muted); }
+    .url-tab { flex: 1; padding: 4px 12px; border-radius: 999px; background: var(--secondary); font: 11px var(--font-mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .window pre { flex: 1; margin: 0; padding: 20px; overflow: hidden; font: 12px/1.9 var(--font-mono); }
+    .mock { flex: 1; padding: 20px; }
+    .mock .t { font: 700 14px var(--font-display); }
+    .mock .bar { height: 6px; border-radius: 999px; }
+    .mock .accent { margin-top: 8px; width: 40%; background: linear-gradient(90deg, var(--primary), var(--violet)); }
+    .mock .tiles { margin-top: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .mock .tile { padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
+    .mock .tile .img { height: 32px; border-radius: 8px; background: var(--secondary); }
+    .mock .line { margin-top: 10px; background: color-mix(in srgb, var(--muted) 30%, transparent); }
+    .project-body { flex: 1; display: flex; flex-direction: column; padding: 32px; }
+    .project-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .project-cat { font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+    .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .project h3 { margin-top: 16px; font-size: 24px; font-weight: 700; }
+    .project-desc { margin-top: 12px; flex: 1; color: var(--muted); }
+    .tags { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags li { padding: 4px 12px; border-radius: 999px; background: var(--secondary); font-size: 12px; font-weight: 500; }
+    .project-links { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 12px; }
+    .plink {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--border); font-size: 14px; font-weight: 500; text-decoration: none; transition: border-color .3s, color .3s;
+    }
+    a.plink:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent); color: var(--primary); }
+    .plink.soon { border-style: dashed; color: var(--muted); cursor: default; }
+    .plink .icon { width: 16px; height: 16px; }
+    .plink small { font-size: 12px; }
+
+    /* =========================================================
+       ACHIEVEMENTS
+       ========================================================= */
+    .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .ach-scores { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .score { position: relative; overflow: hidden; height: 100%; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+    .score .halo { position: absolute; top: -64px; right: -64px; width: 176px; height: 176px; border-radius: 50%; background: color-mix(in srgb, var(--primary) 15%, transparent); filter: blur(50px); }
+    .score .num { position: relative; font: 800 clamp(56px, 6vw, 72px)/1 var(--font-display); letter-spacing: -0.05em; }
+    .score .what { position: relative; font: 600 18px var(--font-display); }
+    .score .where { position: relative; margin-top: 4px; font-size: 14px; color: var(--muted); }
+    .activities { display: grid; gap: 16px; }
+    .activity {
+      height: 100%; display: flex; align-items: center; gap: 20px; padding: 24px; border-radius: 24px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 50%, transparent); transition: transform .3s, border-color .3s;
+    }
+    .activity:hover { transform: translateX(4px); border-color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .activity .ic { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; background: var(--secondary); color: var(--primary); transition: background-color .3s, color .3s; }
+    .activity:hover .ic { background: var(--primary); color: var(--primary-fg); }
+    .activity .ic .icon { width: 20px; height: 20px; }
+    .activity h3 { font-size: 18px; font-weight: 600; }
+    .activity p { margin-top: 4px; font-size: 14px; color: var(--muted); }
+
+    /* =========================================================
+       VISION
+       ========================================================= */
+    .vision { position: relative; isolation: isolate; overflow: hidden; padding: 160px 0; border-block: 1px solid var(--border); background: var(--surface); scroll-margin-top: 64px; }
+    .vision .bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+    .vision .bg-grid { inset: -128px 0; }
+    .vision .big-glow { position: absolute; top: 0; left: 50%; width: 40rem; height: 40rem; margin-left: -20rem; border-radius: 50%; background: color-mix(in srgb, var(--primary) 20%, transparent); filter: blur(140px); animation: aurora 18s ease-in-out infinite alternate; }
+    .vision-head { max-width: 900px; margin: 0 auto; text-align: center; }
+    .vision-head h2 { margin-top: 24px; font-size: clamp(38px, 6.6vw, 72px); line-height: 1.05; font-weight: 800; text-wrap: balance; }
+    .vision-grid { margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .vision-card { height: 100%; padding: 32px; border-radius: 24px; transition: transform .5s, border-color .5s; }
+    .vision-card:hover { transform: translateY(-8px); border-color: color-mix(in srgb, var(--primary) 50%, transparent); }
+    .vision-top { display: flex; align-items: center; justify-content: space-between; }
+    .vision-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, var(--primary), var(--violet)); color: var(--primary-fg); }
+    .vision-ic .icon { width: 20px; height: 20px; }
+    .vision-num { font: 800 36px var(--font-display); color: color-mix(in srgb, var(--foreground) 10%, transparent); transition: color .5s; }
+    .vision-card:hover .vision-num { color: color-mix(in srgb, var(--primary) 40%, transparent); }
+    .vision-card h3 { margin-top: 32px; font-size: 24px; font-weight: 700; }
+    .vision-card p { margin-top: 12px; color: var(--muted); }
+
+    /* =========================================================
+       CONTACT
+       ========================================================= */
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 32px; }
+    .contact-list { display: grid; align-content: start; gap: 16px; }
+    .contact-item {
+      display: flex; align-items: center; gap: 16px; padding: 20px; border-radius: 24px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 50%, transparent);
+      text-decoration: none; transition: border-color .3s, transform .3s;
+    }
+    a.contact-item:hover { border-color: color-mix(in srgb, var(--primary) 40%, transparent); transform: translateX(4px); }
+    .contact-item .ic { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; background: var(--secondary); color: var(--primary); }
+    .contact-item .ic .icon { width: 20px; height: 20px; }
+    .contact-item .label { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+    .contact-item .value { margin-top: 4px; font-weight: 500; word-break: break-all; }
+    .contact-item .value.soon { color: var(--muted); }
+    .form { padding: 36px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .field label { display: block; font-size: 14px; font-weight: 500; }
+    .field input, .field textarea {
+      margin-top: 8px; width: 100%; padding: 12px 16px; border-radius: 16px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--background) 60%, transparent);
+      color: var(--foreground); font: 16px var(--font-body); transition: border-color .3s, box-shadow .3s;
+    }
+    .field input::placeholder, .field textarea::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent); }
+    .field textarea { resize: vertical; min-height: 140px; }
+    .field[data-invalid] input, .field[data-invalid] textarea { border-color: var(--danger); }
+    .field .err { margin-top: 6px; min-height: 18px; font-size: 13px; color: var(--danger); }
+    .field + .field, .form-row + .field { margin-top: 12px; }
+    .form .btn { margin-top: 16px; }
+    .form-status { margin-top: 16px; font-size: 15px; font-weight: 500; }
+    .form-status.ok { color: var(--success); }
+    .form-status.bad { color: var(--danger); }
+    .form-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+    /* =========================================================
+       FOOTER
+       ========================================================= */
+    .site-footer { border-top: 1px solid var(--border); padding: 48px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .footer-name { font: 700 20px var(--font-display); }
+    .footer-sub { margin-top: 4px; font-size: 14px; color: var(--muted); }
+    .footer-tag { margin-top: 16px; font-size: 14px; font-weight: 500; }
+    .footer-right { display: flex; align-items: center; gap: 12px; }
+    .socials { display: flex; gap: 12px; }
+    .social {
+      display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+      border: 1px solid var(--border); color: var(--foreground); transition: border-color .3s, color .3s;
+    }
+    a.social:hover { border-color: color-mix(in srgb, var(--primary) 60%, transparent); color: var(--primary); }
+    .social.soon { border-style: dashed; color: var(--muted); }
+    .social .icon { width: 16px; height: 16px; }
+    .divider { width: 1px; height: 24px; margin: 0 4px; background: var(--border); }
+    .to-top-link {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      background: var(--secondary); font-size: 14px; font-weight: 500; text-decoration: none; transition: transform .3s, background-color .3s, color .3s;
+    }
+    .to-top-link:hover { transform: translateY(-2px); background: var(--primary); color: var(--primary-fg); }
+    .to-top-link .icon { width: 16px; height: 16px; }
+    .copyright { width: 100%; font-size: 13px; color: var(--muted); }
+
+    /* Cursor follower (mouse only) */
+    .cursor {
+      position: fixed; top: 0; left: 0; z-index: 60; width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent); background: color-mix(in srgb, var(--primary) 10%, transparent);
+      pointer-events: none; opacity: 0; transition: opacity .3s;
+    }
+
+    /* Scroll reveal */
+    .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2, .8, .2, 1), transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--rd, 0ms); }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+
+    /* =========================================================
+       MODERN UPGRADE FOR ALL SECTIONS
+       ========================================================= */
+    /* Scroll progress bar */
+    .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--primary), var(--violet), #22D3EE); box-shadow: 0 0 12px var(--primary); }
+
+    /* Section headings */
+    .section-head { position: relative; }
+    .section-head[data-bg]::before {
+      content: attr(data-bg); position: absolute; left: 50%; top: -0.35em; transform: translateX(-50%); z-index: -1;
+      font: 800 clamp(72px, 13vw, 170px)/1 var(--font-display); letter-spacing: -0.05em; white-space: nowrap;
+      color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--foreground) 9%, transparent);
+      pointer-events: none;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+      background: color-mix(in srgb, var(--primary) 10%, transparent); letter-spacing: .14em; font-size: 12px;
+    }
+    .kicker::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 10px var(--primary); }
+    .section-head h2::after {
+      content: ""; display: block; width: 64px; height: 3px; margin: 18px auto 0; border-radius: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--violet));
+    }
+    .section { overflow: hidden; }
+    .section::before {
+      content: ""; position: absolute; top: 0; left: 50%; width: min(80%, 900px); height: 1px; transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--primary) 50%, transparent), transparent);
+    }
+    .section .glow-bg { position: absolute; z-index: -1; width: 36rem; height: 36rem; border-radius: 50%; filter: blur(140px); pointer-events: none; opacity: .5; }
+    .section { isolation: isolate; }
+
+    /* Spotlight + gradient border on hover for cards */
+    .spot { position: relative; isolation: isolate; }
+    .spot::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
+      background: radial-gradient(380px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%);
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .spot::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: radial-gradient(260px circle at var(--x, 50%) var(--y, 50%), var(--primary), var(--violet) 40%, transparent 70%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .spot:hover::after, .spot:hover::before { opacity: 1; }
+
+    /* Better reveal: blur + lift */
+    .js .reveal { filter: blur(6px); transform: translateY(32px) scale(.98); }
+    .js .reveal.in { filter: none; transform: none; }
+
+    /* About: icons on mini cards, keyword highlight, journey panel */
+    .mini-card { position: relative; padding: 22px; border-radius: 20px; }
+    .mini-card .mi { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 14px; border-radius: 12px; background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--violet) 22%, transparent)); color: var(--primary); }
+    .mini-card .mi .icon { width: 18px; height: 18px; }
+    .about-text mark { background: linear-gradient(transparent 60%, color-mix(in srgb, var(--primary) 30%, transparent) 60%); color: var(--foreground); padding: 0 2px; border-radius: 2px; }
+    .journey-panel { padding: 32px; border-radius: 28px; border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 55%, transparent); backdrop-filter: blur(10px); box-shadow: var(--shadow); }
+    .step > div { padding: 12px 16px; margin-top: -6px; border-radius: 14px; transition: background-color .3s; flex: 1; }
+    .step:hover > div { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+
+    /* Education */
+    .edu-card.featured {
+      background:
+        linear-gradient(color-mix(in srgb, var(--card) 92%, transparent), color-mix(in srgb, var(--card) 92%, transparent)) padding-box,
+        linear-gradient(120deg, var(--primary), var(--violet), #22D3EE) border-box;
+      border: 1px solid transparent;
+    }
+    .semester-track { position: relative; margin-top: 24px; max-width: 420px; }
+    .semester-track .lbl { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+    .semester-track .bar-bg { margin-top: 8px; height: 8px; border-radius: 999px; background: var(--secondary); overflow: hidden; }
+    .semester-track .bar-fill { height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--violet)); transition: width 1.6s cubic-bezier(.2, .8, .2, 1); }
+    .in .semester-track .bar-fill { width: 12.5%; }
+
+    /* Skills */
+    .skill-card { position: relative; overflow: hidden; }
+    .skill-badge { width: 60px; height: 52px; box-shadow: inset 0 0 0 1px var(--border); }
+    .skill-card:hover .skill-badge { box-shadow: var(--glow); transform: rotate(-6deg) scale(1.05); }
+    .skill-badge { transition: background-color .3s, color .3s, transform .3s, box-shadow .3s; }
+
+    /* Projects */
+    .project { transition: box-shadow .4s ease, border-color .3s; }
+    .project:hover { box-shadow: var(--shadow), 0 30px 80px -30px color-mix(in srgb, var(--primary) 55%, transparent); }
+
+    /* Achievements */
+    .score .num { text-shadow: 0 10px 40px color-mix(in srgb, var(--primary) 35%, transparent); }
+    .score::after { }
+    .activity .ic { transition: background-color .3s, color .3s, transform .3s; }
+    .activity:hover .ic { transform: rotate(-8deg) scale(1.08); }
+
+    /* Vision */
+    .vision-card { position: relative; overflow: hidden; }
+    .vision-card .vline { margin-top: 24px; height: 2px; border-radius: 2px; background: var(--border); overflow: hidden; }
+    .vision-card .vline::after { content: ""; display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--primary), var(--violet)); transition: width .6s ease; }
+    .vision-card:hover .vline::after { width: 100%; }
+
+    /* Contact */
+    .contact-cta {
+      margin-bottom: 8px; padding: 28px; border-radius: 24px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, transparent), color-mix(in srgb, var(--violet) 22%, transparent));
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .contact-cta h3 { font-size: 22px; font-weight: 700; }
+    .contact-cta p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+    .contact-cta .pill { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success); font-size: 13px; font-weight: 600; }
+    .contact-cta .pill .pulse-dot::before, .contact-cta .pill .pulse-dot::after { background: var(--success); }
+    .form-row .field + .field { margin-top: 0; }
+    .form h3 { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+    .char-count { margin-top: 6px; font-size: 12px; color: var(--muted); text-align: right; }
+
+    /* Footer */
+    .site-footer { position: relative; overflow: hidden; }
+    .footer-big {
+      margin-top: 40px; text-align: center; font: 800 clamp(56px, 13vw, 180px)/.9 var(--font-display); letter-spacing: -0.05em;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--foreground) 16%, transparent), transparent 85%);
+      -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none; white-space: nowrap;
+    }
+
+    @media (max-width: 640px) {
+      .journey-panel { padding: 22px; }
+      .section-head[data-bg]::before { top: -0.1em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { filter: none; }
+      .in .semester-track .bar-fill, .semester-track .bar-fill { transition: none; }
+    }
+
+    /* =========================================================
+       RESPONSIVE
+       ========================================================= */
+    @media (max-width: 1100px) {
+      .skills-grid { grid-template-columns: repeat(3, 1fr); }
+      .interests-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 1024px) {
+      .nav-list { display: none; }
+      .menu-toggle { display: grid; }
+      .mobile-menu.open { display: block; }
+      .hero-grid, .about-grid, .ach-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero-grid { gap: 64px; }
+      .about-grid { gap: 56px; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .section { padding: 96px 0; }
+      .vision { padding: 112px 0; }
+      .vision-grid { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .edu-card.featured { grid-column: auto; }
+      .chip.c1 { left: 0; } .chip.c2 { right: 0; } .chip.c3 { right: 8px; }
+      .scroll-cue { display: none; }
+      .orbit { inset: -4% 0; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .brand-name { display: none; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+      .interests-grid, .about-cards, .ach-scores, .form-row { grid-template-columns: 1fr; }
+      .edu-row { flex-direction: column; align-items: flex-start; }
+      .edu-card, .form, .project-body { padding: 26px; }
+      .project-visual { padding: 20px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stat dd { font-size: 22px; }
+      .roles { font-size: 19px; }
+      .code { font-size: 11.5px; }
+      .marquee { margin-top: 56px; }
+      .hero-text, .section-head p, .about-text { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      html { scroll-behavior: auto; }
+      .js .reveal, .js .rise { opacity: 1; transform: none; }
+      .js .journey-line { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ============ Icons (used with <use href="#i-name">) ============ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m7-7-7 7-7-7"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7M12 19V5"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4M6 8l-4 4 4 4m8.5-12-5 16"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2zM9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594zM20 2v4m2-2h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-messages" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2zM20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978M18 9h1.5a1 1 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a1 1 0 0 1 0-5H6"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11zm7.318-19.539L10.914 13.086"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#about">Skip to content</a>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand" aria-label="Asma Kousar, back to top">
+        <span class="brand-mark"><span class="text-gradient">AK</span></span>
+        <span class="brand-name">Asma Kousar</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="round-btn theme-toggle" id="theme-toggle" aria-label="Switch between dark and light mode">
+          <svg class="icon sun"><use href="#i-sun"/></svg>
+          <svg class="icon moon"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="round-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile">
+      <ul class="wrap">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section id="home" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="layer" data-parallax="-0.25">
+          <div class="blob one"></div>
+          <div class="blob two"></div>
+          <div class="blob three"></div>
+        </div>
+        <div class="layer"><div class="floor"></div></div>
+        <canvas id="particles"></canvas>
+        <div class="layer spotlight"></div>
+        <div class="layer" data-parallax="-0.4">
+          <span class="shape" style="top:18%;left:5%;width:56px;height:56px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent)"></span>
+          <span class="shape" style="top:12%;right:38%;width:12px;height:12px;border-radius:50%;background:color-mix(in srgb,var(--primary) 70%,transparent);animation-delay:-4s"></span>
+          <span class="shape" style="right:4%;top:14%;width:70px;height:70px;border-radius:22px;border:1px solid color-mix(in srgb,var(--foreground) 10%,transparent);--r:45deg;animation-delay:-1s"></span>
+        </div>
+        <div class="layer noise"></div>
+        <div class="hero-fade"></div>
+      </div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-left">
+          <div class="hero-block" data-parallax="0.3" data-wide-only>
+          <p class="eyebrow rise" style="--d:100ms">
+            <span class="tag"><span class="pulse-dot" aria-hidden="true"></span>BSCS</span>
+            Computer Science Student at Air University
+          </p>
+          <p class="hero-hello rise" style="--d:200ms">Hi there <span class="wave" aria-hidden="true">👋</span> I'm</p>
+          <h1 id="hero-name" aria-label="Asma Kousar.">
+            <span class="word name-grad" aria-hidden="true">Asma</span>
+            <span class="word name-grad" aria-hidden="true">Kousar.</span>
+          </h1>
+          <p class="roles rise" style="--d:900ms">
+            <span class="prompt" aria-hidden="true">&gt;_</span>
+            <span class="sr-only">I turn ideas into code.</span>
+            <span aria-hidden="true"><span id="role-text">I turn ideas into code.</span><span class="caret"></span></span>
+          </p>
+          <p class="hero-text rise" style="--d:1050ms">I'm a first-semester BS Computer Science student at Air University, Islamabad. I'm at the start of my journey in programming, and curious about everything technology can build.</p>
+          <div class="hero-actions rise" style="--d:1200ms">
+            <a href="#projects" class="btn btn-primary magnetic">Explore My Work <svg class="icon move"><use href="#i-arrow-right"/></svg></a>
+            <a href="#about" class="btn btn-outline magnetic">About Me</a>
+          </div>
+
+            <dl class="stats rise" style="--d:1350ms">
+            <div class="stat"><dt>Semester</dt><dd>1st</dd></div>
+            <div class="stat"><dt>Intermediate</dt><dd><span class="count" data-to="87">87</span>%</dd></div>
+            <div class="stat"><dt>Matriculation</dt><dd><span class="count" data-to="86">86</span>%</dd></div>
+            <div class="stat"><dt>Projects</dt><dd><span class="count" data-to="2">2</span></dd></div>
+          </dl>
+          </div>
+          
+        </div>
+
+        <div class="hero-right fade-in">
+          <div class="photo-pin">
+            <div class="hero-photo">
+              <div class="hp-glow" aria-hidden="true"></div>
+              <div class="hp-orbit" aria-hidden="true"></div>
+              <div class="hp-orbit inner" aria-hidden="true"></div>
+              <div class="hp-ring" aria-hidden="true"></div>
+              <div class="hp-circle">
+                <img src="data:image/webp;base64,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" alt="Profile picture of Asma Kousar" width="560" height="560" decoding="async" fetchpriority="high">
+              </div>
+              <div class="chip glass c1"><span class="ci"><svg class="icon"><use href="#i-code"/></svg></span>Software</div>
+              <div class="chip glass c2"><span class="ci"><svg class="icon"><use href="#i-shield"/></svg></span>Security</div>
+              <div class="chip glass c3"><span class="ci"><svg class="icon"><use href="#i-rocket"/></svg></span>Startups</div>
+              <div class="hp-badge glass"><span class="pulse-dot" aria-hidden="true"></span>Currently Learning &amp; Building</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="marquee rise" style="--d:1500ms" aria-label="What I'm learning and interested in">
+        <div class="marquee-track">
+          <span>C++</span><span>Python</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Software Development</span><span>Web Development</span><span>Ethical Cybersecurity</span><span>Entrepreneurship</span>
+          <span aria-hidden="true">C++</span><span aria-hidden="true">Python</span><span aria-hidden="true">HTML</span><span aria-hidden="true">CSS</span><span aria-hidden="true">JavaScript</span><span aria-hidden="true">Software Development</span><span aria-hidden="true">Web Development</span><span aria-hidden="true">Ethical Cybersecurity</span><span aria-hidden="true">Entrepreneurship</span>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About"><span class="mouse" aria-hidden="true"></span>SCROLL</a>
+    </section>
+
+<!-- ============ ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="glow-bg" style="top:10%;right:-14rem;background:color-mix(in srgb,var(--violet) 30%,transparent)" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-head reveal" data-bg="About">
+          <p class="kicker">About Me</p>
+          <h2>A beginner's curiosity, a builder's ambition.</h2>
+          <p>My story is just getting started, and that's the exciting part.</p>
+        </div>
+        <div class="about-grid">
+          <div>
+            <div class="about-text">
+              <p class="lead reveal">I am Asma Kousar, a passionate computer science student at Air University, Islamabad. I am beginning my journey in programming and technology with a strong interest in <mark>software development</mark>, <mark>web development</mark>, and <mark>ethical cybersecurity</mark>.</p>
+              <p class="reveal" style="--rd:100ms">I believe that learning technology is not just about writing code; it is about solving real-world problems, creating meaningful solutions, and turning ideas into reality.</p>
+              <p class="reveal" style="--rd:200ms">Alongside my academic journey, I am interested in business, entrepreneurship, and building my own company in the future. My goal is to <mark>become a skilled programmer</mark>, explore the world of technology, and create something valuable through innovation and creativity.</p>
+            </div>
+            <ul class="about-cards">
+              <li class="reveal"><div class="mini-card spot"><span class="mi"><svg class="icon"><use href="#i-code"/></svg></span><h3>Programming &amp; technology</h3><p>Learning the fundamentals, one concept at a time.</p></div></li>
+              <li class="reveal" style="--rd:80ms"><div class="mini-card spot"><span class="mi"><svg class="icon"><use href="#i-shield"/></svg></span><h3>Ethical cybersecurity</h3><p>Curious about how digital systems are protected.</p></div></li>
+              <li class="reveal" style="--rd:160ms"><div class="mini-card spot"><span class="mi"><svg class="icon"><use href="#i-briefcase"/></svg></span><h3>Business &amp; entrepreneurship</h3><p>Dreaming of building my own company one day.</p></div></li>
+              <li class="reveal" style="--rd:240ms"><div class="mini-card spot"><span class="mi"><svg class="icon"><use href="#i-sparkles"/></svg></span><h3>Always improving</h3><p>Committed to learning a little more every day.</p></div></li>
+            </ul>
+          </div>
+
+          <div class="reveal journey-panel">
+            <h3 class="journey-title">My journey so far</h3>
+            <div class="journey" id="journey">
+              <span class="journey-line" aria-hidden="true"></span>
+              <ol>
+                <li class="step reveal" style="--rd:200ms"><span class="step-dot"><svg class="icon"><use href="#i-check"/></svg></span><div><p class="step-label">Completed</p><h3>Completed Matriculation</h3></div></li>
+                <li class="step reveal" style="--rd:360ms"><span class="step-dot"><svg class="icon"><use href="#i-check"/></svg></span><div><p class="step-label">Completed</p><h3>Completed Intermediate in Computer Science</h3></div></li>
+                <li class="step reveal" style="--rd:520ms"><span class="step-dot"><svg class="icon"><use href="#i-check"/></svg></span><div><p class="step-label">Milestone</p><h3>Started BS Computer Science at Air University</h3></div></li>
+                <li class="step now reveal" style="--rd:680ms"><span class="step-dot"><svg class="icon"><use href="#i-sparkles"/></svg></span><div><p class="step-label">Now</p><h3>Currently learning programming and building projects</h3></div></li>
+                <li class="step goal reveal" style="--rd:840ms"><span class="step-dot"><svg class="icon"><use href="#i-target"/></svg></span><div><p class="step-label">Future goal</p><h3>Become a skilled software developer and entrepreneur</h3></div></li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="section alt">
+      <div class="wrap">
+        <div class="section-head reveal" data-bg="Learning">
+          <p class="kicker">Education</p>
+          <h2>Where I've been learning.</h2>
+          <p>A steady academic path in computer science, from school to university.</p>
+        </div>
+        <div class="edu-grid">
+          <article class="card edu-card featured reveal">
+            <div class="halo" aria-hidden="true"></div>
+            <div class="edu-row">
+              <div>
+                <div class="edu-tags">
+                  <span class="edu-icon"><svg class="icon"><use href="#i-cap"/></svg></span>
+                  <span class="badge"><span class="pulse-dot" aria-hidden="true"></span>Currently pursuing</span>
+                </div>
+                <h3>Air University</h3>
+                <p class="degree">BS Computer Science (BSCS)</p>
+                <ul class="edu-meta">
+                  <li><svg class="icon"><use href="#i-calendar"/></svg>First Semester</li>
+                  <li><svg class="icon"><use href="#i-pin"/></svg>Islamabad, Pakistan</li>
+                </ul>
+                <div class="semester-track" aria-label="Semester 1 of 8">
+                  <div class="lbl"><span>Semester 1 of 8</span><span>BSCS journey</span></div>
+                  <div class="bar-bg"><div class="bar-fill"></div></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="card edu-card spot reveal" style="--rd:120ms">
+            <div class="edu-row">
+              <div>
+                <span class="edu-icon"><svg class="icon"><use href="#i-cap"/></svg></span>
+                <h3>Punjab College</h3>
+                <p class="degree">Intermediate / FSc with Computer Science</p>
+                <ul class="edu-meta"><li><svg class="icon"><use href="#i-pin"/></svg>Hill House Complex, H-11/4, Islamabad</li></ul>
+              </div>
+              <div class="ring" role="img" aria-label="Punjab College marks: 87%" data-value="87">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><linearGradient id="ring-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--primary)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient></defs>
+                  <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="6"/>
+                  <circle class="bar" cx="50" cy="50" r="42" fill="none" stroke="url(#ring-a)" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+                <span class="ring-label" aria-hidden="true"><span><span class="count" data-to="87">87</span><small>%</small></span></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="card edu-card spot reveal" style="--rd:240ms">
+            <div class="edu-row">
+              <div>
+                <span class="edu-icon"><svg class="icon"><use href="#i-cap"/></svg></span>
+                <h3>PEAC Nilore Model College</h3>
+                <p class="degree">Matriculation with Computer Science</p>
+              </div>
+              <div class="ring" role="img" aria-label="PEAC Nilore Model College marks: 86%" data-value="86">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <defs><linearGradient id="ring-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--primary)"/><stop offset="1" stop-color="var(--violet)"/></linearGradient></defs>
+                  <circle class="track" cx="50" cy="50" r="42" fill="none" stroke-width="6"/>
+                  <circle class="bar" cx="50" cy="50" r="42" fill="none" stroke="url(#ring-b)" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+                <span class="ring-label" aria-hidden="true"><span><span class="count" data-to="86">86</span><small>%</small></span></span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="section">
+      <div class="glow-bg" style="bottom:0;left:-14rem;background:color-mix(in srgb,var(--primary) 30%,transparent)" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-head reveal" data-bg="Skills">
+          <p class="kicker">Skills</p>
+          <h2>What I'm learning right now.</h2>
+          <p>These are skills in progress, not finished ones. I'm building them step by step through coursework and practice.</p>
+        </div>
+        <ul class="skills-grid">
+          <li class="reveal"><div class="card skill-card spot"><span class="skill-badge">C++</span><h3>C++ Programming</h3><div class="progress" aria-hidden="true"><span></span></div><p class="status">Currently learning</p></div></li>
+          <li class="reveal" style="--rd:90ms"><div class="card skill-card spot"><span class="skill-badge">Py</span><h3>Python Programming</h3><div class="progress" aria-hidden="true"><span style="--delay:.35s"></span></div><p class="status">Currently learning</p></div></li>
+          <li class="reveal" style="--rd:180ms"><div class="card skill-card spot"><span class="skill-badge">&lt;/&gt;</span><h3>HTML</h3><div class="progress" aria-hidden="true"><span style="--delay:.7s"></span></div><p class="status">Currently learning</p></div></li>
+          <li class="reveal" style="--rd:270ms"><div class="card skill-card spot"><span class="skill-badge">{ }</span><h3>CSS</h3><div class="progress" aria-hidden="true"><span style="--delay:1.05s"></span></div><p class="status">Currently learning</p></div></li>
+          <li class="reveal" style="--rd:360ms"><div class="card skill-card spot"><span class="skill-badge">JS</span><h3>JavaScript</h3><div class="progress" aria-hidden="true"><span style="--delay:1.4s"></span></div><p class="status">Currently learning</p></div></li>
+        </ul>
+
+        <h3 class="interests-title reveal">Areas of Interest</h3>
+        <ul class="interests-grid">
+          <li class="reveal"><div class="interest spot"><span class="ic"><svg class="icon"><use href="#i-code"/></svg></span><p>Software Development</p></div></li>
+          <li class="reveal" style="--rd:90ms"><div class="interest spot"><span class="ic"><svg class="icon"><use href="#i-globe"/></svg></span><p>Web Development</p></div></li>
+          <li class="reveal" style="--rd:180ms"><div class="interest spot"><span class="ic"><svg class="icon"><use href="#i-shield"/></svg></span><p>Ethical Cybersecurity</p></div></li>
+          <li class="reveal" style="--rd:270ms"><div class="interest spot"><span class="ic"><svg class="icon"><use href="#i-briefcase"/></svg></span><p>Business &amp; Entrepreneurship</p></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section alt">
+      <div class="wrap">
+        <div class="section-head reveal" data-bg="Projects">
+          <p class="kicker">Projects</p>
+          <h2>Early work, built with care.</h2>
+          <p>My first projects as a student: small, honest steps toward becoming a developer.</p>
+        </div>
+        <div class="projects-grid">
+          <div class="reveal">
+            <div class="tilt">
+              <article class="card project spot">
+                <div class="project-visual">
+                  <div class="orb" aria-hidden="true"></div>
+                  <div class="window">
+                    <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="file-tab">main.cpp</span></div>
+<pre><code><span class="tok-s">#include</span> <span class="tok-p">&lt;iostream&gt;</span>
+<span class="tok-s">using namespace</span> std;
+
+<span class="tok-s">int</span> <span class="tok-p">main</span>() {
+<span class="tok-k">    // Contact Management System</span>
+<span class="tok-k">    // work in progress...</span>
+    <span class="tok-s">return</span> 0;
+}</code></pre>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-top">
+                    <p class="project-cat">C++ | Programming Fundamentals</p>
+                    <span class="badge"><span class="dot" aria-hidden="true"></span>In Progress</span>
+                  </div>
+                  <h3>Contact Management System</h3>
+                  <p class="project-desc">A university programming assignment focused on developing a contact management system using fundamental programming concepts.</p>
+                  <ul class="tags" aria-label="Technologies"><li>C++</li><li>Programming Fundamentals</li></ul>
+                  <div class="project-links" data-links="contactSystem"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="reveal" style="--rd:140ms">
+            <div class="tilt">
+              <article class="card project spot">
+                <div class="project-visual">
+                  <div class="orb" aria-hidden="true"></div>
+                  <div class="window">
+                    <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url-tab">index.html</span></div>
+                    <div class="mock" aria-hidden="true">
+                      <p class="t">Academic Resource Hub</p>
+                      <div class="bar accent"></div>
+                      <div class="tiles">
+                        <div class="tile"><div class="img"></div><div class="bar line" style="width:80%"></div><div class="bar line" style="width:60%;opacity:.7"></div></div>
+                        <div class="tile"><div class="img"></div><div class="bar line" style="width:80%"></div><div class="bar line" style="width:60%;opacity:.7"></div></div>
+                        <div class="tile"><div class="img"></div><div class="bar line" style="width:80%"></div><div class="bar line" style="width:60%;opacity:.7"></div></div>
+                      </div>
+                      <div class="bar line" style="margin-top:16px;width:100%;opacity:.5"></div>
+                      <div class="bar line" style="width:66%;opacity:.5"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="project-body">
+                  <div class="project-top">
+                    <p class="project-cat">HTML &amp; CSS | Web Development</p>
+                    <span class="badge done"><span class="dot" aria-hidden="true"></span>Completed</span>
+                  </div>
+                  <h3>Academic Resource Hub</h3>
+                  <p class="project-desc">A student-focused website designed to organize and present academic resources in a clean and accessible format.</p>
+                  <ul class="tags" aria-label="Technologies"><li>HTML</li><li>CSS</li><li>Web Development</li></ul>
+                  <div class="project-links" data-links="resourceHub"></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ACHIEVEMENTS ============ -->
+    <section id="achievements" class="section">
+      <div class="wrap">
+        <div class="section-head reveal" data-bg="Milestones">
+          <p class="kicker">Achievements &amp; Activities</p>
+          <h2>Milestones beyond the classroom.</h2>
+          <p>Strong academic results, and a voice I enjoy using.</p>
+        </div>
+        <div class="ach-grid">
+          <div class="ach-scores">
+            <div class="reveal">
+              <div class="card score spot">
+                <div class="halo" aria-hidden="true"></div>
+                <p class="num"><span class="text-gradient"><span class="count" data-to="86">86</span>%</span></p>
+                <div><p class="what">in Matriculation</p><p class="where">PEAC Nilore Model College</p></div>
+              </div>
+            </div>
+            <div class="reveal" style="--rd:120ms">
+              <div class="card score spot">
+                <div class="halo" aria-hidden="true"></div>
+                <p class="num"><span class="text-gradient"><span class="count" data-to="87">87</span>%</span></p>
+                <div><p class="what">in Intermediate</p><p class="where">Punjab College, Islamabad</p></div>
+              </div>
+            </div>
+          </div>
+          <ul class="activities">
+            <li class="reveal" style="--rd:150ms"><div class="activity spot"><span class="ic"><svg class="icon"><use href="#i-messages"/></svg></span><div><h3>Debates</h3><p>Participation in debates.</p></div></div></li>
+            <li class="reveal" style="--rd:260ms"><div class="activity spot"><span class="ic"><svg class="icon"><use href="#i-trophy"/></svg></span><div><h3>Competitions</h3><p>Participation in academic and extracurricular competitions.</p></div></div></li>
+            <li class="reveal" style="--rd:370ms"><div class="activity spot"><span class="ic"><svg class="icon"><use href="#i-mic"/></svg></span><div><h3>Communication</h3><p>Strong interest in communication and public speaking.</p></div></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISION ============ -->
+    <section id="vision" class="vision">
+      <div class="bg" aria-hidden="true">
+        <div class="layer bg-grid"></div>
+        <div class="layer"><div class="big-glow"></div></div>
+        <div class="layer">
+          <span class="shape" style="top:18%;left:10%;width:96px;height:96px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 30%,transparent)"></span>
+          <span class="shape" style="right:12%;bottom:20%;width:64px;height:64px;border-radius:16px;border:1px solid color-mix(in srgb,var(--violet) 40%,transparent);--r:45deg;animation-delay:-2s"></span>
+          <span class="shape" style="top:30%;right:22%;width:8px;height:8px;border-radius:50%;background:var(--violet);animation-delay:-4s"></span>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="vision-head reveal">
+          <p class="kicker">Future Vision</p>
+          <h2>Dream Big. <span class="text-gradient">Build Something Meaningful.</span></h2>
+        </div>
+        <ol class="vision-grid">
+          <li class="reveal"><div class="glass vision-card spot"><div class="vision-top"><span class="vision-ic"><svg class="icon"><use href="#i-code"/></svg></span><span class="vision-num" aria-hidden="true">01</span></div><h3>Software Developer</h3><p>Build useful software applications and become a skilled programmer.</p><div class="vline" aria-hidden="true"></div></div></li>
+          <li class="reveal" style="--rd:140ms"><div class="glass vision-card spot"><div class="vision-top"><span class="vision-ic"><svg class="icon"><use href="#i-shield"/></svg></span><span class="vision-num" aria-hidden="true">02</span></div><h3>Ethical Cybersecurity</h3><p>Explore cybersecurity responsibly and learn how to protect digital systems.</p><div class="vline" aria-hidden="true"></div></div></li>
+          <li class="reveal" style="--rd:280ms"><div class="glass vision-card spot"><div class="vision-top"><span class="vision-ic"><svg class="icon"><use href="#i-rocket"/></svg></span><span class="vision-num" aria-hidden="true">03</span></div><h3>Entrepreneur</h3><p>Build my own technology company and turn innovative ideas into real-world products.</p><div class="vline" aria-hidden="true"></div></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section">
+      <div class="glow-bg" style="top:20%;left:30%;background:color-mix(in srgb,var(--primary) 25%,transparent)" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="section-head reveal" data-bg="Contact">
+          <p class="kicker">Contact</p>
+          <h2>Let's Connect &amp; Create Something Great.</h2>
+          <p>I'm always open to collaboration, learning opportunities and future projects. If you'd like to share an idea or simply say hello, I'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+          <div>
+            <div class="contact-cta reveal">
+              <h3>Have an idea or opportunity?</h3>
+              <p>Collaboration, learning opportunities or future projects: send a message and say hello.</p>
+              <span class="pill"><span class="pulse-dot" aria-hidden="true"></span>Open to collaboration</span>
+            </div>
+            <ul class="contact-list" id="contact-list" style="margin-top:16px"></ul>
+          </div>
+          <div class="reveal" style="--rd:150ms">
+            <form class="card form spot" id="contact-form" novalidate>
+              <h3>Send a message</h3>
+              <div class="form-row">
+                <div class="field">
+                  <label for="contact-name">Name</label>
+                  <input id="contact-name" name="name" type="text" autocomplete="name" maxlength="100" placeholder="Your name" aria-describedby="err-name">
+                  <p class="err" id="err-name"></p>
+                </div>
+                <div class="field">
+                  <label for="contact-email">Email</label>
+                  <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="255" placeholder="you@example.com" aria-describedby="err-email">
+                  <p class="err" id="err-email"></p>
+                </div>
+              </div>
+              <div class="field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" maxlength="2000" placeholder="Tell me about your idea or opportunity" aria-describedby="err-message"></textarea>
+                <p class="char-count" id="char-count" aria-hidden="true">0 / 2000</p>
+                <p class="err" id="err-message"></p>
+              </div>
+              <!-- spam trap: real visitors never see or fill this -->
+              <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <button type="button" class="btn btn-primary" id="send-btn">Send Message <svg class="icon move"><use href="#i-send"/></svg></button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <p class="form-note" id="form-note"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-name">Asma Kousar</p>
+        <p class="footer-sub">Computer Science Student at Air University</p>
+        <p class="footer-tag"><span class="text-gradient">Learning Today. Building Tomorrow.</span></p>
+      </div>
+      <div class="footer-right">
+        <ul class="socials" id="footer-socials"></ul>
+        <span class="divider" aria-hidden="true"></span>
+        <a href="#home" class="to-top-link">Back to top <svg class="icon"><use href="#i-arrow-up"/></svg></a>
+      </div>
+      <p class="copyright">© <span id="year">2026</span> Asma Kousar. All rights reserved.</p>
+    </div>
+    <p class="footer-big" aria-hidden="true">Asma Kousar</p>
+  </footer>
+
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+
+  <script>
+  /* =============================================================
+     ✏️  EDIT HERE: add your links when you have them.
+     Leave a value as "" and the site shows "Coming soon".
+     ============================================================= */
+  const SITE = {
+    email: "",      // e.g. "asma@example.com"
+    github: "",     // e.g. "https://github.com/your-username"
+    linkedin: "",   // e.g. "https://www.linkedin.com/in/your-profile"
+
+    // CONTACT FORM: sends messages through EmailJS to asmakousar1801@gmail.com
+    // (Template "Contact Us" uses {{to_name}}, {{from_name}}, {{from_email}}, {{message}})
+    emailjs: {
+      publicKey:  "d2whuY9KmvtlAzd5C",
+      serviceId:  "service_8nfv2sm",
+      templateId: "template_o7hnwd1",
+      toName:     "Asma"
+    },
+
+    // Not used while EmailJS is filled in above:
+    phpHandler: "",
+
+    // Other options (leave empty while you use EmailJS):
+    // 1. Go to https://web3forms.com and enter YOUR email address.
+    // 2. They email you an "Access Key" (looks like a1b2c3d4-....).
+    // 3. Paste it between the quotes below. That's it.
+    web3formsKey: "",
+
+    // (Optional, instead of Web3Forms) a Formspree link like "https://formspree.io/f/abcdwxyz"
+    formEndpoint: "",
+
+    // Project links ("" = "coming soon")
+    projects: {
+      contactSystem: { github: "", demo: "" },
+      resourceHub:   { github: "", demo: "" }
+    }
+  };
+
+  /* =============================================================
+     Site code: you don't need to change anything below.
+     ============================================================= */
+  (function () {
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const icon = (name) => `<svg class="icon"><use href="#i-${name}"/></svg>`;
+
+    $("#year").textContent = new Date().getFullYear();
+
+    /* ---------- Theme toggle ---------- */
+    $("#theme-toggle").addEventListener("click", () => {
+      const dark = document.documentElement.classList.toggle("dark");
+      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    });
+
+    /* ---------- Header + mobile menu ---------- */
+    const header = $("#header");
+    const menuBtn = $("#menu-toggle");
+    const menu = $("#mobile-menu");
+    function setMenu(open) {
+      menu.classList.toggle("open", open);
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      menuBtn.innerHTML = icon(open ? "x" : "menu");
+      header.classList.toggle("scrolled", open || scrollY > 20);
+    }
+    menuBtn.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+    /* ---------- Active section in the menu ---------- */
+    const navLinks = $$('.nav-list a, .mobile-menu a');
+    const sectionIds = ["home", "about", "education", "skills", "projects", "achievements", "contact"];
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => {
+          const on = a.getAttribute("href") === "#" + en.target.id;
+          if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sectionIds.forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+
+    /* ---------- Links: contact, footer, projects ---------- */
+    const contacts = [
+      { key: "mail", label: "Email", value: SITE.email, href: SITE.email ? "mailto:" + SITE.email : "" },
+      { key: "github", label: "GitHub", value: SITE.github.replace(/^https?:\/\/(www\.)?/, ""), href: SITE.github },
+      { key: "linkedin", label: "LinkedIn", value: SITE.linkedin.replace(/^https?:\/\/(www\.)?/, ""), href: SITE.linkedin }
+    ];
+    $("#contact-list").innerHTML = contacts.map((c, i) => {
+      const inner = `<span class="ic">${icon(c.key)}</span><div style="min-width:0"><p class="label">${c.label}</p><p class="value ${c.href ? "" : "soon"}">${c.href ? esc(c.value) : "Coming soon"}</p></div>`;
+      const ext = c.key === "mail" ? "" : ' target="_blank" rel="noopener"';
+      return `<li class="reveal" style="--rd:${i * 100}ms">${c.href ? `<a class="contact-item spot" href="${esc(c.href)}"${ext}>${inner}</a>` : `<div class="contact-item spot">${inner}</div>`}</li>`;
+    }).join("");
+    $("#footer-socials").innerHTML = contacts.map((c) => {
+      const ext = c.key === "mail" ? "" : ' target="_blank" rel="noopener"';
+      return c.href
+        ? `<li><a class="social" href="${esc(c.href)}" aria-label="${c.label}"${ext}>${icon(c.key)}</a></li>`
+        : `<li><span class="social soon" role="img" aria-label="${c.label}, coming soon" title="${c.label}, coming soon">${icon(c.key)}</span></li>`;
+    }).join("");
+    $$("[data-links]").forEach((box) => {
+      const p = SITE.projects[box.dataset.links] || {};
+      const one = (url, label, ic) => url
+        ? `<a class="plink" href="${esc(url)}" target="_blank" rel="noopener">${icon(ic)}${label}</a>`
+        : `<span class="plink soon" title="Link coming soon">${icon(ic)}${label}<small>, coming soon</small></span>`;
+      box.innerHTML = one(p.github, "GitHub", "github") + one(p.demo, "Live demo", "arrow-up-right");
+    });
+
+    /* ---------- Scroll reveal + counters + rings ---------- */
+    function countUp(el) {
+      const to = Number(el.dataset.to);
+      if (reduce) { el.textContent = to; return; }
+      const start = performance.now(), dur = 1400;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) requestAnimationFrame(step);
+      };
+      el.textContent = "0";
+      requestAnimationFrame(step);
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        el.classList.add("in");
+        $$(".count", el).forEach((c) => { if (!c.dataset.done) { c.dataset.done = 1; countUp(c); } });
+        $$(".ring", el).forEach((r) => {
+          const bar = $(".bar", r);
+          bar.style.strokeDashoffset = String(263.9 * (1 - Number(r.dataset.value) / 100));
+        });
+        io.unobserve(el);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    $$(".reveal").forEach((el) => io.observe(el));
+    io.observe($("#journey"));
+
+
+
+    /* ---------- Hero: name letters ---------- */
+    $$("#hero-name .word").forEach((w, wi, all) => {
+      const before = all.slice(0, wi).reduce((n, x) => n + x.textContent.length, 0);
+      w.innerHTML = [...w.textContent].map((c, i) => `<span class="ch" style="--i:${before + i}">${esc(c)}</span>`).join("");
+    });
+
+    /* ---------- Hero: rotating role line ---------- */
+    const roleEl = $("#role-text");
+    const roles = [
+      "I turn ideas into code.",
+      "I'm learning C++ and Python.",
+      "I'm curious about ethical cybersecurity.",
+      "I dream of building my own company."
+    ];
+    if (!reduce) {
+      let r = 0, c = roles[0].length, deleting = false;
+      roleEl.textContent = "";
+      c = 0;
+      const tick = () => {
+        const word = roles[r];
+        c += deleting ? -1 : 1;
+        roleEl.textContent = word.slice(0, c);
+        let wait = deleting ? 28 : 55 + Math.random() * 40;
+        if (!deleting && c === word.length) { deleting = true; wait = 2200; }
+        else if (deleting && c === 0) { deleting = false; r = (r + 1) % roles.length; wait = 350; }
+        setTimeout(tick, wait);
+      };
+      setTimeout(tick, 1300);
+    }
+
+    /* ---------- Hero: code editor with tabs ---------- */
+    const FILES = [
+      { lang: "JavaScript", lines: [
+        '<span class="tok-k">const</span> asma = {',
+        '  <span class="tok-p">role</span>: <span class="tok-s">"CS Student"</span>,',
+        '  <span class="tok-p">university</span>: <span class="tok-s">"Air University"</span>,',
+        '  <span class="tok-p">learning</span>: [<span class="tok-s">"C++"</span>, <span class="tok-s">"Python"</span>, <span class="tok-s">"JS"</span>],',
+        '  <span class="tok-p">goal</span>: <span class="tok-s">"Developer &amp; Entrepreneur"</span>,',
+        '};'
+      ]},
+      { lang: "C++", lines: [
+        '<span class="tok-k">#include</span> <span class="tok-s">&lt;iostream&gt;</span>',
+        '<span class="tok-k">int</span> <span class="tok-p">main</span>() {',
+        '  <span class="tok-c">// my future goals</span>',
+        '  std::cout &lt;&lt; <span class="tok-s">"Software Developer\\n"</span>;',
+        '  std::cout &lt;&lt; <span class="tok-s">"Entrepreneur\\n"</span>;',
+        '  <span class="tok-k">return</span> 0;',
+        '}'
+      ]},
+      { lang: "Python", lines: [
+        '<span class="tok-c"># learning one step at a time</span>',
+        'skills = [<span class="tok-s">"C++"</span>, <span class="tok-s">"Python"</span>, <span class="tok-s">"HTML"</span>,',
+        '          <span class="tok-s">"CSS"</span>, <span class="tok-s">"JavaScript"</span>]',
+        '<span class="tok-k">for</span> skill <span class="tok-k">in</span> skills:',
+        '    <span class="tok-p">print</span>(<span class="tok-s">f"Learning {skill}"</span>)'
+      ]}
+    ];
+    const codeEl = $("#code");
+    const langEl = $("#code-lang");
+    let codeTimer = null;
+    function showFile(idx, animate) {
+      clearTimeout(codeTimer);
+      const f = FILES[idx];
+      langEl.textContent = f.lang;
+      $$(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(Number(b.dataset.tab) === idx)));
+      const nums = f.lines.map((_, i) => i + 1).join("\n");
+      if (!animate || reduce) {
+        codeEl.innerHTML = `<span class="ln">${nums}</span><span class="src">${f.lines.join("\n")}</span>`;
+        return;
+      }
+      let n = 0;
+      const step = () => {
+        n++;
+        codeEl.innerHTML = `<span class="ln">${nums}</span><span class="src">${f.lines.slice(0, n).join("\n")}<span class="cursor-char"></span></span>`;
+        if (n < f.lines.length) codeTimer = setTimeout(step, 260);
+      };
+      step();
+    }
+    if (codeEl) {
+      showFile(0, false);
+      setTimeout(() => showFile(0, true), 900);
+      $$(".tabs button").forEach((b) => b.addEventListener("click", () => showFile(Number(b.dataset.tab), true)));
+    }
+
+    /* ---------- Hero: stats count-up on load ---------- */
+    $$(".hero .count").forEach((c) => { c.dataset.done = 1; setTimeout(() => countUp(c), 1500); });
+
+    /* ---------- Hero: particle network ---------- */
+    (function particles() {
+      const cv = $("#particles");
+      if (!cv || reduce) return;
+      const ctx = cv.getContext("2d");
+      const hero = $("#home");
+      let w, h, pts = [], mouse = { x: -999, y: -999 }, running = true;
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      function size() {
+        w = cv.clientWidth; h = cv.clientHeight;
+        cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const count = Math.round(Math.min(70, w * h / 22000));
+        pts = Array.from({ length: count }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3 }));
+      }
+      size();
+      addEventListener("resize", size);
+      hero.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+      hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; });
+      new IntersectionObserver(([en]) => { running = en.isIntersecting; if (running) draw(); }).observe(hero);
+      function draw() {
+        if (!running) return;
+        const color = getComputedStyle(document.documentElement).getPropertyValue("--primary").trim() || "#4F9CFF";
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+        }
+        ctx.strokeStyle = color; ctx.fillStyle = color;
+        for (let i = 0; i < pts.length; i++) {
+          const a = pts[i];
+          for (let j = i + 1; j < pts.length; j++) {
+            const b = pts[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+            if (d < 130) { ctx.globalAlpha = (1 - d / 130) * .22; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+          }
+          const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
+          if (md < 170) { ctx.globalAlpha = (1 - md / 170) * .5; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+          ctx.globalAlpha = .55; ctx.beginPath(); ctx.arc(a.x, a.y, 1.4, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+
+
+    /* ---------- Magnetic buttons ---------- */
+    if (finePointer && !reduce) {
+      $$(".magnetic").forEach((el) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`;
+        });
+        el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+      });
+    }
+
+/* ---------- Header background, parallax ---------- */
+    const layers = $$("#home [data-parallax]");
+    let ticking = false;
+    function onScroll() {
+      header.classList.toggle("scrolled", scrollY > 20 || menu.classList.contains("open"));
+      if (reduce) return;
+      const wide = true;
+      layers.forEach((el) => {
+        if (el.hasAttribute("data-wide-only") && !wide) { el.style.transform = ""; return; }
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > innerHeight + 200) return;
+        const mid = r.top + r.height / 2 - innerHeight / 2;
+        el.style.transform = `translate3d(0, ${(mid * Number(el.dataset.parallax)).toFixed(1)}px, 0)`;
+      });
+    }
+    addEventListener("scroll", () => {
+      if (!ticking) { requestAnimationFrame(() => { onScroll(); ticking = false; }); ticking = true; }
+    }, { passive: true });
+    onScroll();
+
+    /* ---------- Mouse effects: spotlight, tilt, cursor ---------- */
+    if (finePointer && !reduce) {
+      const hero = $("#home");
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        hero.style.setProperty("--mx", e.clientX - r.left + "px");
+        hero.style.setProperty("--my", e.clientY - r.top + "px");
+      });
+
+      const tiltOn = (el, max) => {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          el.style.transform = `rotateY(${x * max}deg) rotateX(${-y * max}deg)`;
+        });
+        el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+      };
+      $$(".tilt").forEach((el) => tiltOn(el, 7));
+
+      const cursor = $("#cursor");
+      let cx = 0, cy = 0, tx = 0, ty = 0, scale = 1;
+      addEventListener("pointermove", (e) => {
+        tx = e.clientX; ty = e.clientY; cursor.style.opacity = "1";
+        scale = e.target.closest("a, button, input, textarea, .tilt") ? 1.9 : 1;
+      });
+      document.addEventListener("pointerleave", () => { cursor.style.opacity = "0"; });
+      (function follow() {
+        cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+        cursor.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%) scale(${scale})`;
+        requestAnimationFrame(follow);
+      })();
+    }
+
+    /* ---------- Contact form ---------- */
+    const form = $("#contact-form");
+    const statusEl = $("#form-status");
+    const noteEl = $("#form-note");
+    const sendBtn = $("#send-btn");
+    const EJ = SITE.emailjs || {};
+    const viaEmailJS = !!(EJ.publicKey && EJ.serviceId && EJ.templateId);
+    const formReady = !!(viaEmailJS || SITE.web3formsKey || SITE.formEndpoint || SITE.phpHandler);
+    noteEl.textContent = formReady
+      ? "Your message goes straight to my inbox."
+      : SITE.email
+        ? "Sending opens your email app with the message ready to send."
+        : "";
+
+    const rules = {
+      name: (v) => v.trim().length >= 2 ? "" : "Please enter your name.",
+      email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? "" : "Please enter a valid email, like name@example.com.",
+      message: (v) => v.trim().length >= 10 ? "" : "Please write at least 10 characters."
+    };
+    function check(input) {
+      const msg = rules[input.name](input.value);
+      const field = input.closest(".field");
+      if (msg) field.setAttribute("data-invalid", ""); else field.removeAttribute("data-invalid");
+      input.setAttribute("aria-invalid", msg ? "true" : "false");
+      $(".err", field).textContent = msg;
+      return !msg;
+    }
+    const inputs = $$("input:not([name=botcheck]), textarea", form);
+    inputs.forEach((el) => {
+      el.addEventListener("blur", () => { if (el.value) check(el); });
+      el.addEventListener("input", () => { if (el.closest(".field").hasAttribute("data-invalid")) check(el); });
+    });
+
+    // Character counter
+    const msgBox = $("#contact-message"), countEl = $("#char-count");
+    const updateCount = () => { if (countEl) countEl.textContent = msgBox.value.length + " / 2000"; };
+    msgBox.addEventListener("input", updateCount);
+    form.addEventListener("reset", () => setTimeout(updateCount, 0));
+    window.addEventListener("load", updateCount);
+    updateCount();
+
+    // Send on button click (works even where normal form submit is blocked),
+    // on Enter in the name/email boxes, and on a normal form submit.
+    let sending = false;
+    sendBtn.addEventListener("click", (e) => { e.preventDefault(); handleSend(); });
+    $$("input:not([name=botcheck])", form).forEach((el) =>
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); handleSend(); } }));
+    form.addEventListener("submit", (e) => { e.preventDefault(); handleSend(); });
+
+    async function handleSend() {
+      if (sending) return;
+      statusEl.className = "form-status";
+      statusEl.textContent = "";
+      const valid = inputs.map(check).every(Boolean);
+      if (!valid) {
+        statusEl.classList.add("bad");
+        statusEl.textContent = "Please fix the highlighted fields.";
+        const bad = inputs.find((i) => i.getAttribute("aria-invalid") === "true");
+        if (bad) bad.focus();
+        return;
+      }
+      const data = { name: form.name.value.trim(), email: form.email.value.trim(), message: form.message.value.trim() };
+      if (form.botcheck.checked) return; // a spam bot filled the hidden box
+
+      if (formReady) {
+        sendBtn.disabled = true;
+        sending = true;
+        const label = sendBtn.innerHTML;
+        sendBtn.textContent = "Sending…";
+        try {
+          if (viaEmailJS) {
+            const time = new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+            const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                service_id: EJ.serviceId,
+                template_id: EJ.templateId,
+                user_id: EJ.publicKey,
+                template_params: {
+                  to_name: EJ.toName || "Asma",
+                  from_name: data.name,
+                  from_email: data.email,
+                  reply_to: data.email,
+                  name: data.name,
+                  email: data.email,
+                  message: data.message,
+                  title: "New portfolio message",
+                  time: time
+                }
+              })
+            });
+            if (!res.ok) {
+              const txt = await res.text().catch(() => "");
+              console.warn("EmailJS error:", res.status, txt);
+              throw new Error(res.status === 429
+                ? "Too many messages in a short time. Please wait a minute and try again."
+                : "Couldn't send (EmailJS " + res.status + "): " + (txt || "unknown error"));
+            }
+            statusEl.classList.add("ok");
+            statusEl.textContent = "Message sent. Thank you, I'll get back to you soon.";
+            form.reset();
+            return;
+          }
+          const viaWeb3 = !!SITE.web3formsKey;
+          const viaPhp = !viaWeb3 && !SITE.formEndpoint && !!SITE.phpHandler;
+          const payload = viaWeb3
+            ? {
+                access_key: SITE.web3formsKey,
+                subject: "New message from your portfolio: " + data.name,
+                from_name: "Asma Kousar Portfolio",
+                replyto: data.email,
+                name: data.name,
+                email: data.email,
+                message: data.message
+              }
+            : data;
+          const url = viaWeb3 ? "https://api.web3forms.com/submit" : viaPhp ? SITE.phpHandler : SITE.formEndpoint;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || json.success === false) throw new Error(json.message || "failed");
+          statusEl.classList.add("ok");
+          statusEl.textContent = "Message sent. Thank you, I'll get back to you soon.";
+          form.reset();
+        } catch (err) {
+          statusEl.classList.add("bad");
+          statusEl.textContent = (err && err.message && err.message !== "failed" && !/fetch|network/i.test(err.message))
+            ? err.message
+            : "Your message couldn't be sent. Please check your connection and try again.";
+        } finally {
+          sending = false;
+          sendBtn.disabled = false;
+          sendBtn.innerHTML = label;
+        }
+      } else if (SITE.email) {
+        const subject = encodeURIComponent("Portfolio message from " + data.name);
+        const body = encodeURIComponent(data.message + "\n\nFrom: " + data.name + " <" + data.email + ">");
+        location.href = "mailto:" + SITE.email + "?subject=" + subject + "&body=" + body;
+        statusEl.classList.add("ok");
+        statusEl.textContent = "Your email app is opening with your message. Press send there to deliver it.";
+      } else {
+        statusEl.classList.add("bad");
+        statusEl.textContent = "The contact form isn't connected yet, so this message can't be sent. Please try again later.";
+      }
+    }
+  })();
+  </script>
+</body>
+</html>
